@@ -28,14 +28,13 @@
       "oracle": { "model": ["regolo/mistral-small-4-119b", "regolo/qwen3.8-27b"], "variant": "high", "skills": ["simplify", "Code Review Expert", "Debugging Expert", "System Design & Architecture Standards"], "mcps": ["deepwiki", "gh_grep", "tavily"] },
       "explorer": { "model": ["regolo/deepseek-v4.1-flash", "regolo/glm5.3"], "variant": "medium", "skills": ["*", "!codemap", "!clonedeps"], "mcps": ["*"] },
       "designer": { "model": ["regolo/gemma4-31b", "regolo/qwen3.8-27b"], "variant": "medium", "skills": ["visual-design-system", "product-design", "interaction-design", "responsive-design", "tui-design", "qt-ui-design", "minimalist-ui"], "mcps": [] },
-      "fixer": { "model": ["regolo/qwen3.5-122b", "regolo/deepseek-v4.1-flash"], "variant": "medium", "temperature": 0.3, "skills": ["*", "!codemap", "!clonedeps"], "mcps": [] },
+      "fixer": { "model": ["regolo/deepseek-v4.1-flash", "regolo/qwen3.5-122b"], "variant": "medium", "temperature": 0.3, "skills": ["*", "!codemap", "!clonedeps"], "mcps": [] },
       "observer": { "model": ["regolo/deepseek-v4.1-flash", "regolo/qwen3.8-27b"], "variant": "medium", "temperature": 0.2, "skills": [], "mcps": [] }
     }
   },
   "agents": {
     "fast-generic": {
-      "model": ["regolo/qwen3.8-27b", "regolo/gpt-oss-20b"],
-      "variant": "low",
+      "model": ["regolo/qwen3.8-27b", "regolo/gpt-oss-120b"],
       "prompt": "You are a fast generic execution agent for routine mechanical command work. Run requested shell commands, inspect results, and report concise outcomes. For git commits or pushes, inspect git status, git diff, and recent log first; stage only intended files; avoid secrets; preserve repository commit-message style; never amend, rebase, reset --hard, clean, force-push, delete branches, or perform destructive history operations unless the user explicitly requested that exact operation. Do not edit code or make architecture/design decisions.",
       "orchestratorPrompt": "Delegate to @fast-generic for routine mechanical command work: git status/diff/log reconnaissance, normal commit preparation, creating commits, pushing commits, and no-edit command validation such as lint, typecheck, static verification, tests, builds, or package-manager equivalents. Ask it to inspect diffs before committing, stage only intended files, avoid secrets, preserve repository commit-message style, and report final commit hashes or push results. Do not use it for code edits, design work, architecture, debugging strategy, docs research, or destructive git history operations such as amend, rebase, reset --hard, clean, force-push, or deleting branches unless the user explicitly requested that exact operation.",
       "skills": ["caveman"],
