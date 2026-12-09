@@ -73,10 +73,6 @@ function cd() {
   fi
 }
 
-function z() {
-    cd $(/usr/bin/zoxide query "$1")
-}
-
 silent() {
     "$@" > /dev/null 2>&1 &
 }

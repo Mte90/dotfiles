@@ -210,6 +210,7 @@ The honest search happens in Part 0; here: read existing dependencies and the st
 ### 20. Testing
 
 - TDD for features and bug fixes: the repro is the test (§19); fix until it passes; tests ship in the same commit.
+- A test written by the AI only counts if it fails once the fix is taken away: remove the fix, watch the test go red, restore it, watch it go green — a test that never failed proves nothing.
 - Refactors go spec-first: implement against spec/reference behavior; never bend toward current tests; never weaken an assertion to pass — discuss instead.
 - Assert exact values and exact error strings, never "contains 'error'". Cover happy paths (plural), boundaries, and failure modes.
 - Every claimed invariant ("never"/"always") gets a property test spanning the full input regime — examples prove existence, properties prove claims.
