@@ -1,7 +1,4 @@
 :::: hero
-[![Cowboys & Beans --- Back to
-home](../../images/cowboys-and-beans_monogram-1.1-on-dark.png){.hero-monogram}](../../)
-
 Colour theory, typography, & layout-composition
 
 # Foundational Research for a Visual Design Knowledge Base

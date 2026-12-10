@@ -15,6 +15,8 @@ metadata:
     - qthread
 ---
 
+> **Objective:** Use this skill to prevent UI freezes, cross-thread crashes, and thread-leak memory bugs by enforcing the worker-object pattern, queued signal connections, and proper thread lifecycle cleanup.
+
 # PyQt Threading - Core Patterns
 
 ## Thread Safety Rules
@@ -226,16 +228,6 @@ controller.thread.quit()
 controller.thread.wait()
 # Now delete: controller.worker.deleteLater()
 ```
-
-## Common Issues
-
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| UI freezes | Blocking operation in main thread | Move to worker thread |
-| Crashes on widget access | Accessing UI from worker thread | Use signals instead |
-| Memory leaks | Thread not cleaned up | Use deleteLater() and proper lifecycle |
-| Deadlocks | Multiple mutexes acquired in different order | Always acquire in same order, use timeout |
-| Race conditions | Shared data without locks | Use QMutex or atomic operations |
 
 ## Best Practices
 

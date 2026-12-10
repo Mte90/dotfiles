@@ -2,11 +2,6 @@
 
 Advanced patterns and functional programming techniques.
 
-## References
-
-- [**Functional Programming**](functional-programming.md) - Immutability and pure functions.
-- [**Promises & Async**](promises-async.md) - Advanced async patterns.
-
 ## Functional Programming Patterns
 
 ```javascript

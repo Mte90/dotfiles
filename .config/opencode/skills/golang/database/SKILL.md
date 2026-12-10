@@ -34,4 +34,3 @@ metadata:
 ## References
 
 - [Repository Pattern Implementation](references/repository-pattern.md)
-- [Connection Tuning](references/connection-tuning.md)

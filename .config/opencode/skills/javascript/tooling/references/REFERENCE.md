@@ -2,11 +2,6 @@
 
 Testing patterns and CI/CD configuration.
 
-## References
-
-- [**Testing Patterns**](testing-patterns.md) - Unit and integration testing.
-- [**CI/CD**](ci-cd.md) - Continuous integration setup.
-
 ## Jest Testing Patterns
 
 ```javascript

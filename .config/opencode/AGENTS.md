@@ -205,6 +205,7 @@ The honest search happens in Part 0; here: read existing dependencies and the st
 - **Never fix what you can't reproduce** — stage the failing repro before the fix. Root causes, not symptom patches; a nil-check that masks the bug is a symptom patch.
 - **Restart-bug heuristic:** code doesn't change between runs, state does → suspect stale persistent state first; if clearing a state file restores behavior, the fix is state validation.
 - One edit + one check per unit; project-native runner only.
+- After a failed edit, re-read the target file before the next attempt; never re-send an identical oldString.
 - 🔴 Same evidence failing twice → STOP, escalate per §16.
 
 ### 20. Testing
@@ -223,7 +224,7 @@ The honest search happens in Part 0; here: read existing dependencies and the st
 1. Cheap check after every edit batch — lint, parse, agent diagnostics.
 2. Project-native compiler/type-checker before claiming done.
 3. Tests — targeted subsets during work, full suite at completion.
-4. Show command output as evidence — never assert "works."
+4. Show command output as evidence — never assert "works". "Done" means the verification command ran and its output is in the reply; a completion claim without output is treated as not started.
 
 Quality gates (all required where they apply, sized to the change — a one-line doc edit owes a read-back, not a performance review): logic + edge cases · security + validation · performance · style · error handling · tests · no restating comments · no new warnings · no unauthorized dependencies. Quick verification uses the project's own scripts (`package.json`, `Makefile`, `pyproject.toml`) scoped to touched paths; no harness → cheapest signal (run the code, type-check). **After editing a rule or spec file: every `§N` reference resolves; the structure summary matches the headings; no banned strings in defining lines.**
 

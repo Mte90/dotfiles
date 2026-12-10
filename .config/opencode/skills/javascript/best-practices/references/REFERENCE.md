@@ -2,11 +2,6 @@
 
 Module patterns and project organization.
 
-## References
-
-- [**Module Patterns**](module-patterns.md) - ES6 modules and organization.
-- [**Project Structure**](project-structure.md) - Directory organization.
-
 ## Module Patterns
 
 ```javascript

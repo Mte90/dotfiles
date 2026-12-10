@@ -1,6 +1,6 @@
 ---
 name: django-tdd
-description: Use when testing Django applications with pytest - TDD workflow, pytest-django setup, factory_boy and model-bakery fixtures, DRF API testing, mocking and patching, integration tests, or coverage
+description: Use when testing Django applications with pytest - TDD workflow, pytest-django setup, factory_boy and model-bakery fixtures, DRF API testing, mocking and patching, integration tests, mutation testing with mutmut, or coverage
 metadata:
   author: mte90
   version: 2.0.0
@@ -11,6 +11,8 @@ metadata:
     - pytest
     - tdd
 ---
+
+> **Objective:** Use this skill to prevent false-positive tests, fixture coupling, and untested code paths in Django applications by enforcing TDD workflow discipline, isolated fixtures, and mutation-tested assertion quality.
 
 # Django Testing with TDD
 
@@ -61,8 +63,8 @@ addopts =
     --cov-report=term-missing
     --strict-markers
 markers =
-    slow: marks tests as slow
-    integration: marks tests as integration tests
+    slow: marks tests as slow to exclude from CI fast path
+    integration: marks tests as integration tests requiring external services
 ```
 
 ### Test Settings
@@ -462,6 +464,32 @@ invoice.save()
 invoice.issued_at = some_time
 invoice.save()
 ```
+
+## Mutation Testing for Django
+
+Use mutation testing to verify your tests actually catch logic errors. mutmut is the standard tool for Python — tool mechanics, configuration, and the cross-tool guide (mutmut, cargo-mutants, Stryker) are canonical in the `pytest` skill, [mutation-testing.md](../pytest/references/mutation-testing.md); keep this section to Django-specific guidance.
+
+### Django-Specific Friction Points
+
+**Test-database cost dominates the run.** Every mutant reruns pytest; a Django suite recreates or reuses a test database and re-runs migrations. Mitigations:
+
+- Reuse the database: `--reuse-db` for pytest-django or `keepdb=True` for `create_test_db`; pass `--nomigrations` via mutmut's `pytest_add_cli_args` so each mutant skips migration re-runs
+- Prefer `TestCase` over `TransactionTestCase` outside the few tests that genuinely need real transactions — `TransactionTestCase` flushes after each test, recreating content types and permissions per model. Cost grows with model count.
+
+**The DEBUG blind spot.** `DiscoverRunner` takes `debug_mode=False` and its `setup_test_environment()` sets `DEBUG` to `self.debug_mode`, which defaults to False. Therefore code guarded by `if settings.DEBUG:` never executes under the test runner unless the runner is given `debug_mode=True` (the `--debug-mode` test flag).
+
+Consequence: mutants inside debug-only branches survive for a structural reason, not a test-quality reason. The whole branch is effectively untested. Two honest options:
+
+1. Run the runner with `debug_mode=True` for that subset
+2. Exclude the branches with `# pragma: no mutate` and accept they are manually tested
+
+Do not present this as a fix — it is a blind spot you must consciously choose about.
+
+**Mocking defeats mutation detection.** A test that patches the very function under test, or asserts only on a mocked call, will not fail when the real logic is mutated — the mutant survives even though the test "covers" the line. This is the sharpest reason coverage and mutation disagree so sharply on Django codebases. Connect this to the mocking-pitfalls section above.
+
+**Fork isolation with a database in play.** Mutmut's default `process_isolation="fork"` means each mutant worker inherits the pytest session's state, including open DB connections. The docs give `forkserver` as the fix for hangs, segfaults, or irreproducible results. Name that as the first thing to try when a Django mutation run hangs.
+
+**Sequencing with `--parallel`.** Each parallel worker needs its own database; a suite that shares a resource must use `django.test.testcases.SerializeMixin` rather than assuming parallel safety.
 
 ## Quick Reference
 

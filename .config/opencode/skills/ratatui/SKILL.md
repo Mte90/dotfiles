@@ -10,10 +10,9 @@ metadata:
     - terminal
     - cli
     - ratatui
-    - tachyonfx
-    - mousefood
-    - ratzilla
 ---
+
+> **Objective:** Use this skill to prevent TUI layout bugs, input handling failures, and state management issues by enforcing layout discipline, event handling patterns, and MVU architecture below.
 
 # Ratatui
 
@@ -94,21 +93,25 @@ fn main() -> io::Result<()> {
 
 ### Constraint Types
 
+**Do choose constraints based on layout needs:**
+
 ```rust
 use ratatui::layout::{Constraint, Direction, Layout};
 
 let chunks = Layout::default()
     .direction(Direction::Horizontal)
     .constraints([
-        Constraint::Percentage(30),  // 30% of area
-        Constraint::Length(50),      // 50 characters
-        Constraint::Min(10),         // At least 10
-        Constraint::Ratio(1, 4),     // 1/4 of remaining
+        Constraint::Percentage(30),  // 30% of area - responsive scaling
+        Constraint::Length(50),      // 50 characters - fixed width
+        Constraint::Min(10),         // At least 10 - flexible minimum
+        Constraint::Ratio(1, 4),     // 1/4 of remaining - proportional
     ])
     .split(area);
 ```
 
 ### Flex Modes
+
+**Do use flex modes for alignment control:**
 
 ```rust
 use ratatui::layout::Flex;
@@ -361,5 +364,5 @@ table.row_highlight_style(Style::default().fg(Color::Yellow))
 - Detailed widget recipes: [references/widgets.md](references/widgets.md)
 - Advanced state patterns (MVU/Flux): [references/architecture.md](references/architecture.md)
 - Application recipes (panic hooks, error handling): [references/recipes.md](references/recipes.md)
-- Testing with insta snapshots: [references/testing.md](references/testing.md)
+- Testing at four levels (state unit tests, TestBackend rendering, VHS/betamax terminal integration, human review): [references/testing.md](references/testing.md)
 - Ecosystem libraries: [references/ecosystem.md](references/ecosystem.md)

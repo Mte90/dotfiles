@@ -199,7 +199,7 @@ window.advanceTime = (ms) => {
 };
 ```
 
-For frame-precise control in `@playwright/test`, prefer `page.clock.install()` + `page.clock.runFor()`. The `advanceTime` hook is primarily used by the standalone iterate client (`scripts/iterate-client.js`).
+For frame-precise control in `@playwright/test`, prefer `page.clock.install()` + `page.clock.runFor()`. The `advanceTime` hook is primarily used by the standalone iterate client.
 
 For Three.js games, expose the `Game` orchestrator instance similarly.
 

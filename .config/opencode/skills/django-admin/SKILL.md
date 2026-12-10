@@ -12,6 +12,8 @@ metadata:
     - optimization
 ---
 
+> **Objective:** Use this skill to prevent data loss, N+1 query performance issues, and admin security gaps by enforcing correct save_formset tuple shapes, queryset optimization patterns, and per-role formset filtering.
+
 # Django Admin
 
 Specialized guide for Django Admin customization - save hooks, formsets, queryset optimization, and security considerations.
@@ -425,10 +427,6 @@ class AdminQueryCountTest(TestCase):
             self.client.get('/admin/myapp/user/')
 ```
 
----
-
----
-
 ## Audit Logging with Formsets
 
 Track changes via `save_formset` for audit trails:
@@ -577,6 +575,6 @@ Swapping `action` and `_selected_action` prevents the action from running and ca
 ---
 
 ## References
-- Main Django security patterns: [frameworks/django/SKILL.md](../django/SKILL.md)
+- Main Django security patterns: [Django skill](../django/SKILL.md)
 - Django Admin documentation: https://docs.djangoproject.com/en/stable/ref/contrib/admin/
 - Django ORM optimization: https://docs.djangoproject.com/en/stable/topics/db/optimization/

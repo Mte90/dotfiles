@@ -22,7 +22,7 @@ class Product(models.Model):
         ]
 ```
 
-> **Admin-specific optimization**: For admin queryset optimization (select_related/prefetch_related patterns, N+1 prevention in list_display), see the [django-admin skill](frameworks/django-admin/SKILL.md).
+> **Admin-specific optimization**: For admin queryset optimization (select_related/prefetch_related patterns, N+1 prevention in list_display), see the `django-admin` skill (`django-admin/SKILL.md` in the skills folder).
 
 ### Avoiding Duplicate Objects with Exists Subquery
 

@@ -639,15 +639,15 @@
     ]
   },
   "plugin": [
-    "oh-my-opencode-slim@3.0.8",
-    "@cortexkit/aft-opencode@0.68.1",
+    "oh-my-opencode-slim",
+    "@cortexkit/aft-opencode",
     [
-      "opencode-auto-resume@1.2.11",
+      "opencode-auto-resume",
       {
         "subagentNativeCompactionEnabled": true
       }
     ],
-    "@cortexkit/opencode-magic-context@0.49.103",
+    "@cortexkit/opencode-magic-context",
     [
       "@mohak34/opencode-notifier@latest",
       {
@@ -657,7 +657,8 @@
   ],
   "autoupdate": true,
   "experimental": {
-    "openTelemetry": false
+    "openTelemetry": false,
+    "todo": true
   },
   "mcp": {
     "context7": {

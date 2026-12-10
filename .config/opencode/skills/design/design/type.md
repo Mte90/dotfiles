@@ -1,7 +1,4 @@
 :::: hero
-[![Cowboys & Beans --- Back to
-home](../../images/cowboys-and-beans_monogram-1.1-on-dark.png){.hero-monogram}](../../)
-
 Roles, Typefaces, & Maths
 
 # The Type System

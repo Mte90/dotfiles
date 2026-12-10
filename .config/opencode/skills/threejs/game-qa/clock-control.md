@@ -39,4 +39,4 @@ test('bird falls after 1 second without input', async ({ page }) => {
 
 - `page.clock.install()` must be called **before** `page.goto()`
 - `page.clock.runFor(ms)` advances both `Date.now()` and `requestAnimationFrame` callbacks
-- The standalone iterate client (`scripts/iterate-client.js`) uses `advanceTime(ms)` instead, which is real-time based
+- The standalone iterate client uses `advanceTime(ms)` instead, which is real-time based
